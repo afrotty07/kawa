@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アンパンマンと学ぼう！大正時代〜昭和初期</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            background-color: #ffe4e1;
+            /* ライトピンク */
+            line-height: 1.6;
+        }
+
+        .anpanman-font {
+            font-family: 'Mochiy Pop One', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            background-color: #fffaf0;
+            /* アイボリー */
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid #ff6347;
+            /* トマト色 */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .title {
+            color: #d32f2f;
+            /* 赤 */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #ffcdd2;
+            /* ライトピンク */
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-text {
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #ff4500;
+            /* オレンジレッド */
+            background-color: #fff0f5;
+            /* ラベンダーブラッシュ */
+            padding: 2px 5px;
+            border-radius: 5px;
+        }
+
+        .person {
+            color: #2e8b57;
+            /* シーグリーン */
+            font-weight: bold;
+        }
+
+        .event {
+            color: #4682b4;
+            /* スチールブルー */
+            font-weight: bold;
+        }
+
+        .anpanman-logo {
+            width: 150px;
+            height: auto;
+            margin: 0 auto 1.5rem;
+            display: block;
+            filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.2));
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .story-button {
+            background-color: #ff9800;
+            /* オレンジ */
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .quiz-container {
+            background-color: #fffacd;
+            /* レモンシフォン */
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px dashed #ffb4a2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-question {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .quiz-option {
+            background-color: #ffcdd2;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: #ffb7b7;
+            transform: translateY(-2px);
+        }
+
+        .quiz-option.selected {
+            background-color: #ffa500;
+            color: white;
+        }
+
+        .quiz-option.correct {
+            background-color: #81c784;
+            /* 緑 */
+            color: white;
+            pointer-events: none;
+            /* 回答後はクリックできなくする */
+        }
+
+        .quiz-option.incorrect {
+            background-color: #e57373;
+            /* 赤 */
+            color: white;
+            pointer-events: none;
+            /* 回答後はクリックできなくする */
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            /* 回答後はクリックできなくする */
+        }
+
+        .quiz-result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* 新しく追加したページのためのスタイルだよ */
+        .final-page {
+            text-align: center;
+            padding: 3rem;
+            background-color: #fffaf0;
+            border-radius: 20px;
+            border: 3px solid #ff4500;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="p-4 sm:p-8">
+
+    <!-- アンパンマンの顔のロゴ -->
+    <img src="https://placehold.co/150x150/ff4500/ffffff?text=Anpanman" alt="アンパンマンの顔"
+        class="anpanman-logo animate-bounce-slow">
+
+    <div class="container">
+        <!-- イントロダクション -->
+        <div id="intro-section" class="text-center mb-8">
+            <h1 class="anpanman-font text-4xl sm:text-5xl text-[#d32f2f] mb-4">アンパンマンと学ぼう！</h1>
+            <h2 class="text-2xl sm:text-3xl font-bold text-red-700">大正時代〜昭和初期のふしぎな物語</h2>
+            <p class="story-text mt-4 text-lg">
+                こんにちは！ぼく、アンパンマン！みんなに、むずかしい歴史のお話を、もっともっとやさしく、楽しく伝えたいな！<br>
+                パンを焼くみたいに、みんなの心に届くサイトを作ったよ！さあ、ぼくと一緒に、タイムトラベルの旅に出発だ！
+            </p>
+        </div>
+
+        <!-- 最初のストーリーブロック -->
+        <div id="story-section" class="section">
+            <h3 class="anpanman-font text-2xl font-bold title">第1章：ふたりの総理大臣と、みんなの力！</h3>
+            <p class="story-text">
+                昔々、明治時代の終わり頃。<br>
+                パン工場に<span class="person">桂太郎おじさん</span>と<span
+                    class="person">西園寺公望おじさん</span>という、ふたりのパン職人がいたんだ。ふたりは交互に、おいしいパンを焼いてみんなに配る「総理大臣」というお仕事をしたんだよ。<br>
+                それが「<span class="highlight">桂園時代</span>」のお話。
+            </p>
+            <p class="story-text mt-4">
+                でもある日、陸軍の軍人さんが「新しいパンを焼くための道具（軍備）を増やしてほしい！」ってお願いしたんだ。西園寺おじさんは「ごめんね、お金がないんだ」って断ったんだ。<br>
+                すると、陸軍の大臣だった人が怒って辞めちゃって、西園寺おじさんもお仕事を辞めることになったんだ。
+            </p>
+            <p class="story-text mt-4">
+                次に桂おじさんがお仕事を引き継いだけど、みんなは「えらい人だけじゃなくて、みんなでパンを焼く方法を考えようよ！」って声をあげたんだ！<br>
+                それが「<span class="highlight">第一次護憲運動</span>」という運動だよ。たくさんの人が力を合わせたら、桂おじさんはたった53日で辞職することになったんだ。<br>
+                みんなの力が、政治を動かしたんだね！すごいことだよ！
+            </p>
+        </div>
+
+        <!-- 第二のストーリーブロック -->
+        <div class="section">
+            <h3 class="anpanman-font text-2xl font-bold title">第2章：世界じゅうが大変！ぼくのパンは足りるかな？</h3>
+            <p class="story-text">
+                1914年、遠いヨーロッパで大きなケンカが始まったんだ。それが「<span class="highlight">第一次世界大戦</span>」だよ。<br>
+                日本も、ドイツとケンカして、中国の青島（チンタオ）っていう町や、南の海にある島々を占領したんだ。
+            </p>
+            <p class="story-text mt-4">
+                そして、中国に「<span
+                    class="highlight">二十一か条の要求</span>」っていう、ちょっとむずかしいお願いをしたんだけど、周りの国から「そんなことしたらダメだよ！」って怒られちゃったんだ。
+            </p>
+            <p class="story-text mt-4">
+                戦争のせいで、お米がなくなっちゃうかも！って心配した人たちが、お米をたくさん買い占めちゃったんだ。<br>
+                それで、お米の値段が急に上がって、みんながお米を買えなくなってしまったんだ。困った人たちが「お米を安くして！」って立ち上がったのが、「<span
+                    class="highlight">米騒動</span>」だよ。<br>
+                この騒ぎで、当時の総理大臣だった<span class="person">寺内正毅おじさん</span>も、お仕事を辞めることになったんだ。
+            </p>
+        </div>
+
+        <!-- 第三のストーリーブロック -->
+        <div class="section">
+            <h3 class="anpanman-font text-2xl font-bold title">第3章：平民宰相さん、こんにちは！</h3>
+            <p class="story-text">
+                米騒動のあと、みんなの声をもっと大切にしよう！って、<span class="person">原敬おじさん</span>が新しい総理大臣になったんだ。<br>
+                原おじさんは、貴族じゃなくて、みんなと同じ「平民」だったから、「<span class="highlight">平民宰相</span>」と呼ばれて、とっても人気者になったんだよ！
+            </p>
+            <p class="story-text mt-4">
+                この頃、美濃部達吉さんの「<span class="highlight">天皇機関説</span>」や、吉野作造さんの「<span
+                    class="highlight">民本主義</span>」っていう、みんながもっと自由になるための考えが広まっていったんだ。<br>
+                労働者さんや、農家さん、女性たちも、自分たちの暮らしを良くするために、たくさんの運動を始めたんだよ。<br>
+                女性たちは、「<span class="highlight">婦人参政権獲得期成同盟</span>」を作って、「私たちにもパンを焼く方法を決める権利をちょうだい！」って、一生懸命がんばったんだ！
+            </p>
+        </div>
+
+        <!-- 第四のストーリーブロック -->
+        <div class="section">
+            <h3 class="anpanman-font text-2xl font-bold title">第4章：ふしぎな経済の風と、ぼくたちの約束！</h3>
+            <p class="story-text">
+                第一次世界大戦が終わると、外国からたくさんのパンが日本に入ってきたんだ。すると、日本のパンが売れなくなって、みんな困っちゃった。<br>
+                これが「<span class="highlight">戦後恐慌</span>」っていうんだよ。
+            </p>
+            <p class="story-text mt-4">
+                さらに、1923年には大きな地震「<span class="highlight">関東大震災</span>」が起きて、パン工場（銀行）がたくさんつぶれそうになったんだ。<br>
+                政府は「<span class="highlight">モラトリアム</span>」っていう、お金の支払いをちょっと待ってもらう魔法を使ったんだよ。
+            </p>
+            <p class="story-text mt-4">
+                1930年には「<span
+                    class="highlight">金解禁</span>」という、みんなでお金の流れを自由にするおまじないをしたんだけど、世界中もパンが売れない「恐慌」になっていたから、日本の経済はもっと大変なことになっちゃったんだ。<br>
+                農家の人たちは、お米や繭（まゆ）が売れなくなって、とっても貧しくなってしまったんだよ。<br>
+                これを「<span class="highlight">昭和恐慌</span>」っていうんだ。
+            </p>
+            <p class="story-text mt-4">
+                この頃、政府は「世界平和のために武器を減らそうね」って約束（条約）をしたんだけど、一部の軍人さんたちが「パン工場（軍）のやり方に口出しするな！」って怒っちゃったんだ。<br>
+                そして、総理大臣だった<span class="person">浜口雄幸おじさん</span>は、悪い人に狙撃されて、お仕事を辞めることになったんだ。悲しいことだね。
+            </p>
+        </div>
+
+        <!-- 新しく追加したクイズ開始ボタンだよ！ -->
+        <div id="quiz-start-container" class="button-group">
+            <button id="start-quiz-button" class="story-button">クイズに挑戦！</button>
+        </div>
+
+        <!-- クイズセクション -->
+        <div id="quiz-section" class="section quiz-container hidden">
+            <h3 class="anpanman-font text-2xl font-bold title">アンパンマンからのクイズだ！</h3>
+            <p class="story-text text-center text-lg mb-4">パンを何個焼けるかな？全問正解めざしてがんばって！</p>
+
+            <!-- クイズの問題と選択肢が表示される場所 -->
+            <div id="quiz-content" class="space-y-6">
+                <!-- JavaScriptで内容が挿入されます -->
+            </div>
+
+            <!-- 結果と解説が表示される場所 -->
+            <div id="result-message" class="text-center mt-4 hidden">
+                <p id="feedback-text" class="anpanman-font text-xl mb-2"></p>
+                <p id="explanation-text" class="text-sm"></p>
+            </div>
+
+            <!-- 次へボタンが表示される場所 -->
+            <div id="next-button-container" class="button-group mt-4 hidden">
+                <button id="next-question-button" class="story-button">次の問題へ！</button>
+            </div>
+
+        </div>
+
+        <!-- ここからが新しく追加した「お疲れ様」ページだよ！ -->
+        <div id="final-page" class="hidden">
+            <div class="final-page">
+                <h3 class="anpanman-font text-4xl font-bold text-red-600">お疲れ様！よく頑張ったね！</h3>
+                <p id="final-score" class="anpanman-font text-3xl my-4"></p>
+                <p id="final-message" class="text-xl"></p>
+                <div class="button-group mt-4">
+                    <button id="restart-quiz-button" class="story-button">もう一度やってみる！</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター部分 -->
+        <div id="footer-section" class="text-center mt-8">
+            <p class="anpanman-font text-xl text-red-600">どうだったかな？</p>
+            <p class="story-text">
+                歴史のお話、少しでも楽しく感じてくれたらうれしいな。<br>
+                ぼくは、みんなが笑顔でいられるように、これからもがんばるよ！
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // クイズの問題データを5問にしました！
+        const quizData = [
+            {
+                question: "桂太郎おじさんと西園寺公望おじさんが交互に総理大臣を務めた時代を、なんて呼んだかな？",
+                options: ["桂園時代", "平民時代", "大正時代"],
+                answer: 0,
+                explanation: "桂おじさんと西園寺おじさんの名前から、「桂園時代」と呼ばれるようになったんだよ。"
+            },
+            {
+                question: "1914年に始まった、世界中が大きなケンカをした出来事は？",
+                options: ["日露戦争", "第一次世界大戦", "太平洋戦争"],
+                answer: 1,
+                explanation: "第一次世界大戦は、世界じゅうを巻き込んだ大きな戦争だったんだ。"
+            },
+            {
+                question: "お米の値段が上がって、みんなが困って立ち上がった騒ぎは？",
+                options: ["米騒動", "パン騒動", "パン工場騒動"],
+                answer: 0,
+                explanation: "お米の買い占めで値段が上がり、みんながお米を買えなくなって起こったのが「米騒動」だよ。"
+            },
+            {
+                question: "貴族ではなく、初めて平民から総理大臣になった原敬おじさんのニックネームは？",
+                options: ["平民の星", "パン職人総理", "平民宰相"],
+                answer: 2,
+                explanation: "原敬おじさんは貴族ではなかったので、「平民宰相」と呼ばれて、国民に親しまれたんだ。"
+            },
+            {
+                question: "1923年に起きた、たくさんのパン工場（銀行）がつぶれそうになった大きな災害は？",
+                options: ["関東大震災", "伊勢湾台風", "東日本大震災"],
+                answer: 0,
+                explanation: "関東大震災は、東京や横浜に大きな被害をもたらし、たくさんの銀行が倒産しそうになったんだ。"
+            }
+        ];
+
+        // グローバル変数を準備するよ
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // HTML要素を取得するよ
+        const introSection = document.getElementById('intro-section');
+        const storySection = document.getElementById('story-section');
+        const quizStartContainer = document.getElementById('quiz-start-container');
+        const startQuizButton = document.getElementById('start-quiz-button');
+        const quizSection = document.getElementById('quiz-section');
+        const quizContent = document.getElementById('quiz-content');
+        const resultMessageContainer = document.getElementById('result-message');
+        const feedbackText = document.getElementById('feedback-text');
+        const explanationText = document.getElementById('explanation-text');
+        const nextButton = document.getElementById('next-question-button');
+        const nextButtonContainer = document.getElementById('next-button-container');
+        const finalPageContainer = document.getElementById('final-page');
+        const finalScoreText = document.getElementById('final-score');
+        const finalMessageText = document.getElementById('final-message');
+        const restartButton = document.getElementById('restart-quiz-button');
+        const footerSection = document.getElementById('footer-section');
+
+        // クイズの問題を表示する関数だよ
+        function showQuestion() {
+            // 他のセクションを隠して、クイズセクションを表示するよ
+            introSection.classList.add('hidden');
+            storySection.classList.add('hidden');
+            footerSection.classList.add('hidden');
+            quizStartContainer.classList.add('hidden');
+            quizSection.classList.remove('hidden');
+            finalPageContainer.classList.add('hidden');
+
+            // クイズが全部終わったら、最終ページを表示するよ
+            if (currentQuestionIndex >= quizData.length) {
+                showFinalPage();
+                return;
+            }
+
+            // 今の問題データを取得するよ
+            const questionData = quizData[currentQuestionIndex];
+
+            // 問題と選択肢のHTMLを作るよ
+            quizContent.innerHTML = `
+                <div class="quiz-question">
+                    <h4 class="text-lg font-bold mb-4">Q${currentQuestionIndex + 1}. ${questionData.question}</h4>
+                    <div class="flex flex-col gap-2" id="options-list">
+                        ${questionData.options.map((option, index) => `
+                            <div class="quiz-option" data-index="${index}">${option}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // 結果と次のボタンを隠すよ
+            resultMessageContainer.classList.add('hidden');
+            nextButtonContainer.classList.add('hidden');
+
+            // 選択肢にクリックイベントを設定するよ
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+        }
+
+        // 選択肢がクリックされたときの処理だよ
+        function handleOptionClick(event) {
+            const selectedOption = event.target;
+            const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+            const questionData = quizData[currentQuestionIndex];
+            const correctIndex = questionData.answer;
+            const optionsList = document.getElementById('options-list');
+
+            // 選択肢を全部クリックできなくするよ
+            optionsList.querySelectorAll('.quiz-option').forEach(opt => opt.classList.add('disabled'));
+
+            // 正解か不正解かを判定するよ
+            if (selectedIndex === correctIndex) {
+                selectedOption.classList.add('correct');
+                score++;
+                feedbackText.textContent = 'せいかい！やったね！';
+                feedbackText.style.color = '#2e8b57'; // シーグリーン
+            } else {
+                selectedOption.classList.add('incorrect');
+                // 不正解の場合は、正しい答えもハイライトするよ
+                optionsList.children[correctIndex].classList.add('correct');
+                feedbackText.textContent = 'ざんねん！ちがうよ！';
+                feedbackText.style.color = '#e57373'; // 赤
+            }
+
+            // 解説を表示するよ
+            explanationText.textContent = `【かいせつ】${questionData.explanation}`;
+            resultMessageContainer.classList.remove('hidden');
+
+            // 次のボタンを表示するよ
+            nextButtonContainer.classList.remove('hidden');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextButton.textContent = 'クイズを終了！';
+            } else {
+                nextButton.textContent = '次の問題へ！';
+            }
+        }
+
+        // 次の問題へ進むボタンの処理だよ
+        nextButton.addEventListener('click', () => {
+            currentQuestionIndex++;
+            showQuestion();
+        });
+
+        // クイズの最終ページを表示する関数だよ
+        function showFinalPage() {
+            // クイズセクションを隠して、最終ページを表示するよ
+            quizSection.classList.add('hidden');
+            finalPageContainer.classList.remove('hidden');
+
+            finalScoreText.textContent = `得点: ${score} / ${quizData.length}だよ！`;
+            if (score === quizData.length) {
+                finalMessageText.textContent = 'やったー！すごい！全部正解だね！';
+                finalMessageText.style.color = 'green';
+            } else if (score >= quizData.length / 2) {
+                finalMessageText.textContent = 'もう少しだね！もう一度チャレンジしてみよう！';
+                finalMessageText.style.color = 'orange';
+            } else {
+                finalMessageText.textContent = 'ドンマイ！もう一度お話を読んでから、がんばってみよう！';
+                finalMessageText.style.color = 'red';
+            }
+        }
+
+        // もう一度やり直すボタンの処理だよ
+        restartButton.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            // 全てのセクションをリセットして、最初の画面に戻るよ
+            introSection.classList.remove('hidden');
+            storySection.classList.remove('hidden');
+            quizStartContainer.classList.remove('hidden');
+            footerSection.classList.remove('hidden');
+            quizSection.classList.add('hidden');
+            finalPageContainer.classList.add('hidden');
+        });
+
+        // クイズ開始ボタンにイベントを設定するよ
+        startQuizButton.addEventListener('click', showQuestion);
+
+    </script>
+
+</body>
+
+</html>
